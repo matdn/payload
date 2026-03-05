@@ -9,6 +9,7 @@ import React, { Suspense } from 'react'
 import { VariantSelector } from './VariantSelector'
 import { useCurrency } from '@payloadcms/plugin-ecommerce/client/react'
 import { StockIndicator } from '@/components/product/StockIndicator'
+import styles from './ProductDescription.module.scss'
 
 export function ProductDescription({ product }: { product: Product }) {
   const { currency } = useCurrency()
@@ -52,10 +53,10 @@ export function ProductDescription({ product }: { product: Product }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-        <h1 className="text-2xl font-medium">{product.title}</h1>
-        <div className="uppercase font-mono">
+    <div className={styles.root}>
+      <div className={styles.header}>
+        <h1 className={styles.title}>{product.title}</h1>
+        <div className={styles.price}>
           {hasVariants ? (
             <Price highestAmount={highestAmount} lowestAmount={lowestAmount} />
           ) : (
@@ -64,25 +65,25 @@ export function ProductDescription({ product }: { product: Product }) {
         </div>
       </div>
       {product.description ? (
-        <RichText className="" data={product.description} enableGutter={false} />
+        <RichText className={styles.richText} data={product.description} enableGutter={false} />
       ) : null}
-      <hr />
+      <hr className={styles.divider} />
       {hasVariants && (
         <>
           <Suspense fallback={null}>
             <VariantSelector product={product} />
           </Suspense>
 
-          <hr />
+          <hr className={styles.divider} />
         </>
       )}
-      <div className="flex items-center justify-between">
+      <div className={styles.row}>
         <Suspense fallback={null}>
           <StockIndicator product={product} />
         </Suspense>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className={styles.row}>
         <Suspense fallback={null}>
           <AddToCart product={product} />
         </Suspense>

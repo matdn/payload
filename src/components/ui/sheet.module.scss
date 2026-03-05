@@ -1,0 +1,281 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.overlay[data-state='open'] {
+  animation: fadeIn 200ms ease-out;
+}
+
+.overlay[data-state='closed'] {
+  animation: fadeOut 200ms ease-in;
+}
+
+.content {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: hsl(var(--background));
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+  transition: transform 500ms ease-in-out;
+}
+
+.content[data-state='open'] {
+  animation-duration: 500ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.content[data-state='closed'] {
+  animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.sideRight {
+  inset-block: 0;
+  right: 0;
+  height: 100%;
+  width: 75%;
+  border-left: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 40rem) {
+  .sideRight {
+    max-width: 24rem;
+  }
+}
+
+.sideRight[data-state='open'] {
+  animation-name: slideInFromRight;
+}
+
+.sideRight[data-state='closed'] {
+  animation-name: slideOutToRight;
+}
+
+.sideLeft {
+  inset-block: 0;
+  left: 0;
+  height: 100%;
+  width: 75%;
+  border-right: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 40rem) {
+  .sideLeft {
+    max-width: 24rem;
+  }
+}
+
+.sideLeft[data-state='open'] {
+  animation-name: slideInFromLeft;
+}
+
+.sideLeft[data-state='closed'] {
+  animation-name: slideOutToLeft;
+}
+
+.sideTop {
+  inset-inline: 0;
+  top: 0;
+  height: auto;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.sideTop[data-state='open'] {
+  animation-name: slideInFromTop;
+}
+
+.sideTop[data-state='closed'] {
+  animation-name: slideOutToTop;
+}
+
+.sideBottom {
+  inset-inline: 0;
+  bottom: 0;
+  height: auto;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.sideBottom[data-state='open'] {
+  animation-name: slideInFromBottom;
+}
+
+.sideBottom[data-state='closed'] {
+  animation-name: slideOutToBottom;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: transparent;
+  opacity: 0.7;
+  transition: opacity 180ms ease;
+}
+
+.closeButton:hover {
+  opacity: 1;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.closeButton:disabled {
+  pointer-events: none;
+}
+
+.closeButton[data-state='open'] {
+  background: hsl(var(--secondary));
+}
+
+.closeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.title {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.description {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToRight {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutToTop {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutToBottom {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}

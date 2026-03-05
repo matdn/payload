@@ -1,5 +1,7 @@
 'use client'
 import { useCurrency } from '@payloadcms/plugin-ecommerce/client/react'
+import { getCurrencyCodeFromLocale } from '@/utilities/getCurrencyCodeFromLocale'
+import { usePathname } from 'next/navigation'
 import React, { useMemo } from 'react'
 
 type BaseProps = {
@@ -33,15 +35,37 @@ export const Price = ({
   as = 'p',
 }: Props & React.ComponentProps<'p'>) => {
   const { formatCurrency, supportedCurrencies } = useCurrency()
+  const pathname = usePathname()
 
   const Element = as
 
+  const localeFromPath = useMemo(() => {
+    if (!pathname) return undefined
+
+    const firstPathSegment = pathname.split('/').filter(Boolean)[0]
+
+    return firstPathSegment || undefined
+  }, [pathname])
+
+  const localeFromDocument = useMemo(() => {
+    if (typeof document === 'undefined') return undefined
+
+    return document.documentElement.lang || undefined
+  }, [])
+
+  const fallbackCurrencyCode = useMemo(() => {
+    return getCurrencyCodeFromLocale(localeFromPath || localeFromDocument)
+  }, [localeFromDocument, localeFromPath])
+
   const currencyToUse = useMemo(() => {
-    if (currencyCodeFromProps) {
-      return supportedCurrencies.find((currency) => currency.code === currencyCodeFromProps)
+    const currencyCode = currencyCodeFromProps || fallbackCurrencyCode
+
+    if (currencyCode) {
+      return supportedCurrencies.find((currency) => currency.code === currencyCode)
     }
+
     return undefined
-  }, [currencyCodeFromProps, supportedCurrencies])
+  }, [currencyCodeFromProps, fallbackCurrencyCode, supportedCurrencies])
 
   if (typeof amount === 'number') {
     return (

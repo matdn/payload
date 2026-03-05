@@ -5,7 +5,7 @@ export const homeStaticData: () => RequiredDataFromCollectionSlug<'pages'> = () 
     slug: 'home',
     _status: 'published',
     hero: {
-      type: 'lowImpact',
+      type: 'videoHero',
       richText: {
         root: {
           type: 'root',

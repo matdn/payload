@@ -4,6 +4,7 @@ import { Media } from '@/components/Media'
 import { Label } from '@/components/Grid/Label'
 import clsx from 'clsx'
 import React from 'react'
+import styles from './tile.module.scss'
 
 type Props = {
   active?: boolean
@@ -25,21 +26,21 @@ export const GridTileImage: React.FC<Props> = ({
   return (
     <div
       className={clsx(
-        'group flex h-full w-full items-center justify-center overflow-hidden rounded-lg border bg-white hover:border-blue-600 dark:bg-black',
+        styles.tile,
         {
-          'border-2 border-blue-600': active,
-          'border-neutral-200 dark:border-neutral-800': !active,
-          relative: label,
+          [styles.active]: active,
+          [styles.inactive]: !active,
+          [styles.withLabel]: label,
         },
       )}
     >
       {props.media ? (
         <Media
-          className={clsx('relative h-full w-full object-cover', {
-            'transition duration-300 ease-in-out group-hover:scale-105': isInteractive,
+          className={clsx(styles.media, {
+            [styles.mediaInteractive]: isInteractive,
           })}
           height={80}
-          imgClassName="h-full w-full object-cover"
+          imgClassName={styles.image}
           resource={props.media}
           width={80}
         />

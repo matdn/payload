@@ -1,5 +1,15 @@
-import PageTemplate, { generateMetadata } from './[slug]/page'
+import type { Metadata } from 'next'
 
-export default PageTemplate
+import PageTemplate, { generateMetadata as generatePageMetadata } from './[slug]/page'
 
-export { generateMetadata }
+export default async function RootPage() {
+	return PageTemplate({
+		params: Promise.resolve({ slug: 'home' }),
+	})
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+	return generatePageMetadata({
+		params: Promise.resolve({ slug: 'home' }),
+	})
+}

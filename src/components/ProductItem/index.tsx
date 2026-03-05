@@ -37,15 +37,19 @@ export const ProductItem: React.FC<Props> = ({
   const isVariant = Boolean(variant) && typeof variant === 'object'
 
   if (isVariant) {
-    const imageVariant = product.gallery?.find((item) => {
-      if (!item.variantOption) return false
+    const imageVariant = product.gallery?.find((galleryItem: NonNullable<Product['gallery']>[number]) => {
+      if (!galleryItem.variantOption) return false
       const variantOptionID =
-        typeof item.variantOption === 'object' ? item.variantOption.id : item.variantOption
+        typeof galleryItem.variantOption === 'object'
+          ? galleryItem.variantOption.id
+          : galleryItem.variantOption
 
-      const hasMatch = variant?.options?.some((option) => {
-        if (typeof option === 'object') return option.id === variantOptionID
-        else return option === variantOptionID
-      })
+      const hasMatch = variant?.options?.some(
+        (option: { id?: string | number } | string | number) => {
+          if (typeof option === 'object' && option !== null) return option.id === variantOptionID
+          return option === variantOptionID
+        },
+      )
 
       return hasMatch
     })
@@ -75,8 +79,8 @@ export const ProductItem: React.FC<Props> = ({
           {variant && (
             <p className="text-sm font-mono text-primary/50 tracking-widest">
               {variant.options
-                ?.map((option) => {
-                  if (typeof option === 'object') return option.label
+                ?.map((option: { label?: string } | string | number) => {
+                  if (typeof option === 'object' && option !== null) return option.label
                   return null
                 })
                 .join(', ')}

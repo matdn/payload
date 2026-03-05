@@ -1,66 +1,64 @@
 import type { Footer } from '@/payload-types'
 
-import { FooterMenu } from '@/components/Footer/menu'
-import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
+import { CMSLink } from '@/components/Link'
 import { getCachedGlobal } from '@/utilities/getGlobals'
-import Link from 'next/link'
-import React, { Suspense } from 'react'
-import { LogoIcon } from '@/components/icons/logo'
+import { getRequestLocale } from '@/utilities/getRequestLocale'
+import React from 'react'
+import styles from './index.module.scss'
 
-const { COMPANY_NAME, SITE_NAME } = process.env
+type FooterContent = Footer & {
+  madeByLabel?: string | null
+  topCenterLabel?: string | null
+  topLeftLabel?: string | null
+  topRightLabel?: string | null
+  wordmark?: string | null
+}
 
 export async function Footer() {
-  const footer: Footer = await getCachedGlobal('footer', 1)()
+  const locale = await getRequestLocale()
+  const footer = (await getCachedGlobal('footer', 1, locale)()) as FooterContent
   const menu = footer.navItems || []
-  const currentYear = new Date().getFullYear()
-  const copyrightDate = 2023 + (currentYear > 2023 ? `-${currentYear}` : '')
-  const skeleton = 'w-full h-6 animate-pulse rounded bg-neutral-200 dark:bg-neutral-700'
 
-  const copyrightName = COMPANY_NAME || SITE_NAME || ''
+  const topLeft = footer.topLeftLabel || 'Period Studio'
+  const topCenter = footer.topCenterLabel || 'Payload Boilerplate'
+  const topRight = footer.topRightLabel || 'Paris, France'
+  const madeByLabel = footer.madeByLabel || 'Made by'
+  const footerWordmark = (footer.wordmark || 'period').toLowerCase()
+
 
   return (
-    <footer className="text-sm text-neutral-500 dark:text-neutral-400">
-      <div className="container">
-        <div className="flex w-full flex-col gap-6 border-t border-neutral-200 py-12 text-sm md:flex-row md:gap-12 dark:border-neutral-700">
-          <div>
-            <Link className="flex items-center gap-2 text-black md:pt-1 dark:text-white" href="/">
-              <LogoIcon className="w-6" />
-              <span className="sr-only">{SITE_NAME}</span>
-            </Link>
-          </div>
-          <Suspense
-            fallback={
-              <div className="flex h-[188px] w-[200px] flex-col gap-2">
-                <div className={skeleton} />
-                <div className={skeleton} />
-                <div className={skeleton} />
-                <div className={skeleton} />
-                <div className={skeleton} />
-                <div className={skeleton} />
+    <footer className={styles.root}>
+      <div className={styles.inner}>
+        <div className={styles.topRow}>
+          <p className={styles.topItem}>{topLeft}</p>
+          <p className={`${styles.topItem} ${styles.topItemCenter}`}>{topCenter}</p>
+          <p className={`${styles.topItem} ${styles.topItemRight}`}>{topRight}</p>
+        </div>
+
+        <div className={styles.linksRow}>
+          {menu.map((item, index) => {
+            const position = index % 3
+            const alignmentClass =
+              position === 1
+                ? styles.linkWrapCenter
+                : position === 2
+                  ? styles.linkWrapRight
+                  : undefined
+
+            return (
+              <div className={`${styles.linkWrap} ${alignmentClass || ''}`} key={item.id || `footer-link-${index}`}>
+                <CMSLink {...item.link} appearance="inline" className={styles.navLink} />
               </div>
-            }
-          >
-            <FooterMenu menu={menu} />
-          </Suspense>
-          <div className="md:ml-auto flex flex-col gap-4 items-end">
-            <ThemeSelector />
-          </div>
+            )
+          })}
         </div>
-      </div>
-      <div className="border-t border-neutral-200 py-6 text-sm dark:border-neutral-700">
-        <div className="container mx-auto flex w-full flex-col items-center gap-1 md:flex-row md:gap-0">
-          <p>
-            &copy; {copyrightDate} {copyrightName}
-            {copyrightName.length && !copyrightName.endsWith('.') ? '.' : ''} All rights reserved.
-          </p>
-          <hr className="mx-4 hidden h-4 w-px border-l border-neutral-400 md:inline-block" />
-          <p>Designed in Michigan</p>
-          <p className="md:ml-auto">
-            <a className="text-black dark:text-white" href="https://payloadcms.com">
-              Crafted by Payload
-            </a>
-          </p>
+
+        <div className={styles.madeBy}>
+          <p className={styles.madeByLabel}>{madeByLabel}</p>
+          <div className={styles.dot} />
         </div>
+
+        <p className={styles.brand}>{footerWordmark}</p>
       </div>
     </footer>
   )

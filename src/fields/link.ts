@@ -76,7 +76,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       },
       label: 'Document to link to',
       maxDepth: 1,
-      relationTo: ['pages'],
+      relationTo: ['pages', 'custom-pages'],
       required: true,
     },
     {
@@ -105,6 +105,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
         ...linkTypes,
         {
           name: 'label',
+          localized: true,
           type: 'text',
           admin: {
             width: '50%',

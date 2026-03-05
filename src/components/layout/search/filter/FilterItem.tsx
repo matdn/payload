@@ -3,10 +3,10 @@
 import type { SortFilterItem as SortFilterItemType } from '@/lib/constants'
 
 import { createUrl } from '@/utilities/createUrl'
-import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import React from 'react'
+import styles from './FilterItem.module.scss'
 
 import type { ListItem } from '.'
 import type { PathFilterItem as PathFilterItemType } from '.'
@@ -21,18 +21,14 @@ function PathFilterItem({ item }: { item: PathFilterItemType }) {
   newParams.delete('q')
 
   return (
-    <li className="mt-2 flex text-black dark:text-white" key={item.title}>
-      <DynamicTag
-        className={clsx(
-          'w-full text-sm underline-offset-4 hover:underline dark:hover:text-neutral-100',
-          {
-            'underline underline-offset-4': active,
-          },
-        )}
-        href={createUrl(item.path, newParams)}
-      >
-        {item.title}
-      </DynamicTag>
+    <li className={styles.item} key={item.title}>
+      {active ? (
+        <p className={styles.active}>{item.title}</p>
+      ) : (
+        <Link className={styles.link} href={createUrl(item.path, newParams)}>
+          {item.title}
+        </Link>
+      )}
     </li>
   )
 }
@@ -49,19 +45,15 @@ function SortFilterItem({ item }: { item: SortFilterItemType }) {
       ...(item.slug && item.slug.length && { sort: item.slug }),
     }),
   )
-  const DynamicTag = active ? 'p' : Link
-
   return (
-    <li className="mt-2 flex text-sm text-black dark:text-white" key={item.title}>
-      <DynamicTag
-        className={clsx('w-full hover:underline hover:underline-offset-4', {
-          'underline underline-offset-4': active,
-        })}
-        href={href}
-        prefetch={!active ? false : undefined}
-      >
-        {item.title}
-      </DynamicTag>
+    <li className={styles.item} key={item.title}>
+      {active ? (
+        <p className={styles.active}>{item.title}</p>
+      ) : (
+        <Link className={styles.link} href={href} prefetch={false}>
+          {item.title}
+        </Link>
+      )}
     </li>
   )
 }

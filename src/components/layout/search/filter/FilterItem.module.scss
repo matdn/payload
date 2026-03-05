@@ -1,0 +1,27 @@
+.item {
+  margin-top: 0.45rem;
+  display: flex;
+}
+
+.link,
+.active {
+  width: 100%;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #2f3934;
+  text-decoration: none;
+  text-underline-offset: 0.2rem;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.active {
+  text-decoration: underline;
+}
+
+:global([data-theme='dark']) .link,
+:global([data-theme='dark']) .active {
+  color: #d1d5db;
+}

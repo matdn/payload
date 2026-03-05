@@ -1,0 +1,28 @@
+.root {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+}
+
+.searchWrap {
+  flex: 1 1 auto;
+  min-width: 16rem;
+}
+
+.dropdownWrap {
+  flex: 0 0 13rem;
+}
+
+@media (max-width: 64rem) {
+  .root {
+    flex-wrap: wrap;
+  }
+
+  .searchWrap,
+  .dropdownWrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}

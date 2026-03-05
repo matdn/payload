@@ -1,0 +1,47 @@
+.form {
+  display: flex;
+}
+
+.button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  max-width: 2.25rem;
+  height: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 0.5rem;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.buttonDisabled {
+  cursor: not-allowed;
+}
+
+.minus {
+  margin-left: auto;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  color: #374151;
+  transition: color 0.2s ease;
+}
+
+.button:hover .icon {
+  color: #60a5fa;
+}
+
+:global([data-theme='dark']) .icon {
+  color: #737373;
+}

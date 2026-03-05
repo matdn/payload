@@ -16,6 +16,7 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from '@/collections/Categories'
+import { CustomPages } from '@/collections/CustomPages'
 import { Media } from '@/collections/Media'
 import { Pages } from '@/collections/Pages'
 import { Users } from '@/collections/Users'
@@ -38,7 +39,7 @@ export default buildConfig({
     },
     user: Users.slug,
   },
-  collections: [Users, Pages, Categories, Media],
+  collections: [Users, Pages, CustomPages, Categories, Media],
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
@@ -51,7 +52,7 @@ export default buildConfig({
         OrderedListFeature(),
         UnorderedListFeature(),
         LinkFeature({
-          enabledCollections: ['pages'],
+          enabledCollections: ['pages', 'custom-pages'],
           fields: ({ defaultFields }) => {
             const defaultFieldsWithoutUrl = defaultFields.filter((field) => {
               if ('name' in field && field.name === 'url') return false
@@ -79,6 +80,11 @@ export default buildConfig({
   }),
   //email: nodemailerAdapter(),
   endpoints: [],
+  localization: {
+    locales: ['fr', 'en', 'es', 'de'], // required
+    defaultLocale: 'fr', // required
+    fallback: true,
+  },
   globals: [Header, Footer],
   plugins,
   secret: process.env.PAYLOAD_SECRET || '',

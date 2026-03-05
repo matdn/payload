@@ -1,8 +1,9 @@
-import { Grid } from '@/components/Grid'
-import { ProductGridItem } from '@/components/ProductGridItem'
+import { PLPCard } from '@/components/PLPCard'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
+import styles from './page.module.scss'
+import { getRequestLocale } from '@/utilities/getRequestLocale'
 
 export const metadata = {
   description: 'Search for products in the store.',
@@ -17,11 +18,14 @@ type Props = {
 
 export default async function ShopPage({ searchParams }: Props) {
   const { q: searchValue, sort, category } = await searchParams
+  const locale = await getRequestLocale()
   const payload = await getPayload({ config: configPromise })
 
   const products = await payload.find({
     collection: 'products',
     draft: false,
+    fallbackLocale: 'fr',
+    locale,
     overrideAccess: false,
     select: {
       title: true,
@@ -73,29 +77,14 @@ export default async function ShopPage({ searchParams }: Props) {
       : {}),
   })
 
-  const resultsText = products.docs.length > 1 ? 'results' : 'result'
-
   return (
-    <div>
-      {searchValue ? (
-        <p className="mb-4">
-          {products.docs?.length === 0
-            ? 'There are no products that match '
-            : `Showing ${products.docs.length} ${resultsText} for `}
-          <span className="font-bold">&quot;{searchValue}&quot;</span>
-        </p>
-      ) : null}
-
-      {!searchValue && products.docs?.length === 0 && (
-        <p className="mb-4">No products found. Please try different filters.</p>
-      )}
-
+    <div className={styles.page}>
       {products?.docs.length > 0 ? (
-        <Grid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section className={styles.grid}>
           {products.docs.map((product) => {
-            return <ProductGridItem key={product.id} product={product} />
+            return <PLPCard key={product.id} product={product} />
           })}
-        </Grid>
+        </section>
       ) : null}
     </div>
   )

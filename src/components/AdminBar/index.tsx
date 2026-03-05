@@ -2,11 +2,12 @@
 
 import type { PayloadAdminBarProps } from '@payloadcms/admin-bar'
 
-import { cn } from '@/utilities/cn'
+import { getClientSideURL } from '@/utilities/getURL'
 import { useSelectedLayoutSegments } from 'next/navigation'
 import { PayloadAdminBar } from '@payloadcms/admin-bar'
 import React, { useState } from 'react'
 import { User } from '@/payload-types'
+import styles from './index.module.scss'
 
 const collectionLabels = {
   pages: {
@@ -42,22 +43,17 @@ export const AdminBar: React.FC<{
   }, [])
 
   return (
-    <div
-      className={cn('py-2 bg-black text-white', {
-        block: show,
-        hidden: !show,
-      })}
-    >
+    <div className={styles.wrapper} style={{ display: show ? 'block' : 'none' }}>
       <div className="container">
         <PayloadAdminBar
           {...adminBarProps}
-          className="py-2 text-white"
+          className={styles.bar}
           classNames={{
-            controls: 'font-medium text-white',
-            logo: 'text-white',
-            user: 'text-white',
+            controls: styles.controls,
+            logo: styles.logo,
+            user: styles.user,
           }}
-          cmsURL={process.env.NEXT_PUBLIC_SERVER_URL}
+          cmsURL={process.env.NEXT_PUBLIC_SERVER_URL || getClientSideURL()}
           collectionLabels={{
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             // @ts-ignore - todo fix, not sure why this is erroring

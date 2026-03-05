@@ -1,10 +1,10 @@
 'use client'
 
-import { cn } from '@/utilities/cn'
 import { createUrl } from '@/utilities/createUrl'
 import { SearchIcon } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import React from 'react'
+import styles from './Search.module.scss'
 
 type Props = {
   className?: string
@@ -31,18 +31,18 @@ export const Search: React.FC<Props> = ({ className }) => {
   }
 
   return (
-    <form className={cn('relative w-full', className)} onSubmit={onSubmit}>
+    <form className={`${styles.root} ${className || ''}`.trim()} onSubmit={onSubmit}>
       <input
         autoComplete="off"
-        className="w-full rounded-lg border bg-white px-4 py-2 text-sm text-black placeholder:text-neutral-500 dark:border-neutral-800 dark:bg-black dark:text-white dark:placeholder:text-neutral-400"
+        className={styles.input}
         defaultValue={searchParams?.get('q') || ''}
         key={searchParams?.get('q')}
         name="search"
         placeholder="Search for products..."
         type="text"
       />
-      <div className="absolute right-0 top-0 mr-3 flex h-full items-center">
-        <SearchIcon className="h-4" />
+      <div className={styles.iconWrap}>
+        <SearchIcon className={styles.icon} />
       </div>
     </form>
   )

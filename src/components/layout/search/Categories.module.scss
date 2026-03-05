@@ -1,0 +1,144 @@
+.root {
+  width: 100%;
+  padding: 0;
+}
+
+.dropdown {
+  width: 100%;
+  border: 1px solid rgba(20, 26, 23, 0.16);
+  background: #ececec;
+}
+
+.dropdown[open] {
+  border-color: rgba(20, 26, 23, 0.3);
+}
+
+.trigger {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 0.95rem;
+  cursor: pointer;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.title {
+  margin: 0;
+  color: #56605a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.2s ease;
+  color: #5d6661;
+}
+
+.dropdown[open] .chevron {
+  transform: rotate(-135deg) translateY(-1px);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.dropdown[open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+  border-top: 1px solid rgba(20, 26, 23, 0.12);
+}
+
+.list {
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+}
+
+.listItem {
+  margin: 0;
+  padding: 0;
+}
+
+.skeletonWrap {
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(20, 26, 23, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.skeletonTitle,
+.skeletonItem {
+  height: 0.95rem;
+  width: calc(100% - 1.9rem);
+  border-radius: 0.35rem;
+  margin: 0.62rem auto;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonTitle {
+  background: #707070;
+}
+
+.skeletonItem {
+  background: #a3a3a3;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+:global([data-theme='dark']) .title {
+  color: #8f9792;
+}
+
+:global([data-theme='dark']) .dropdown,
+:global([data-theme='dark']) .skeletonWrap {
+  border-color: rgba(148, 163, 184, 0.25);
+  background: rgba(12, 14, 18, 0.78);
+}
+
+:global([data-theme='dark']) .panelInner {
+  border-top-color: rgba(148, 163, 184, 0.2);
+}
+
+:global([data-theme='dark']) .chevron {
+  color: #8f9792;
+}
+
+:global([data-theme='dark']) .skeletonTitle {
+  background: #d4d4d4;
+}
+
+:global([data-theme='dark']) .skeletonItem {
+  background: #6b7280;
+}
+
+@media (max-width: 64rem) {
+  .skeletonWrap {
+    display: none;
+  }
+}

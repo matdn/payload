@@ -5,19 +5,20 @@ import { useCart } from '@payloadcms/plugin-ecommerce/client/react'
 import clsx from 'clsx'
 import { XIcon } from 'lucide-react'
 import React from 'react'
+import styles from './DeleteItemButton.module.scss'
 
 export function DeleteItemButton({ item }: { item: CartItem }) {
   const { isLoading, removeItem } = useCart()
   const itemId = item.id
 
   return (
-    <form>
+    <form className={styles.form}>
       <button
         aria-label="Remove cart item"
         className={clsx(
-          'ease hover:cursor-pointer flex h-[17px] w-[17px] items-center justify-center rounded-full bg-neutral-500 transition-all duration-200',
+          styles.button,
           {
-            'cursor-not-allowed px-0': !itemId || isLoading,
+            [styles.disabled]: !itemId || isLoading,
           },
         )}
         disabled={!itemId || isLoading}
@@ -27,7 +28,8 @@ export function DeleteItemButton({ item }: { item: CartItem }) {
         }}
         type="button"
       >
-        <XIcon className="hover:text-accent-3 mx-px h-4 w-4 text-white dark:text-black" />
+        <XIcon className={styles.icon} />
+        <span className={styles.label}>Delete</span>
       </button>
     </form>
   )

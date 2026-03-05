@@ -1,4 +1,4 @@
-import type { Category, Media } from '@/payload-types'
+import type { Media } from '@/payload-types'
 import { RequiredDataFromCollectionSlug } from 'payload'
 
 type ProductArgs = {
@@ -14,25 +14,8 @@ export const homePageData: (args: ProductArgs) => RequiredDataFromCollectionSlug
     slug: 'home',
     _status: 'published',
     hero: {
-      type: 'lowImpact',
-      links: [
-        {
-          link: {
-            type: 'custom',
-            appearance: 'default',
-            label: 'All products',
-            url: '/search',
-          },
-        },
-        {
-          link: {
-            type: 'custom',
-            appearance: 'outline',
-            label: 'Contact',
-            url: '/contact',
-          },
-        },
-      ],
+      type: 'videoHero',
+      
       richText: {
         root: {
           type: 'root',
@@ -610,7 +593,6 @@ export const homePageData: (args: ProductArgs) => RequiredDataFromCollectionSlug
     ],
     meta: {
       description: 'An open-source ecommerce site built with Payload and Next.js.',
-      // @ts-ignore
       image: metaImage,
       title: 'Payload Ecommerce Template',
     },

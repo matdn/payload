@@ -1,0 +1,17 @@
+.customPage {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.customTitle {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.customContent {
+  color: inherit;
+}

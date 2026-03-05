@@ -21,6 +21,7 @@ import { EditItemQuantityButton } from './EditItemQuantityButton'
 import { OpenCartButton } from './OpenCart'
 import { Button } from '@/components/ui/button'
 import { Product } from '@/payload-types'
+import styles from './CartModal.module.scss'
 
 export function CartModal() {
   const { cart } = useCart()
@@ -44,22 +45,23 @@ export function CartModal() {
         <OpenCartButton quantity={totalQuantity} />
       </SheetTrigger>
 
-      <SheetContent className="flex flex-col">
-        <SheetHeader>
-          <SheetTitle>My Cart</SheetTitle>
+      <SheetContent className={styles.sheetContent}>
+        <SheetHeader className={styles.header}>
+          <SheetTitle className={styles.title}>My Cart</SheetTitle>
 
-          <SheetDescription>Manage your cart here, add items to view the total.</SheetDescription>
+          <SheetDescription className={styles.description}>
+            Manage your cart here, add items to view the total.
+          </SheetDescription>
         </SheetHeader>
 
         {!cart || cart?.items?.length === 0 ? (
-          <div className="text-center flex flex-col items-center gap-2">
-            <ShoppingCart className="h-16" />
-            <p className="text-center text-2xl font-bold">Your cart is empty.</p>
+          <div className={styles.emptyState}>
+            <ShoppingCart className={styles.emptyIcon} />
+            <p className={styles.emptyText}>Your cart is empty.</p>
           </div>
         ) : (
-          <div className="grow flex px-4">
-            <div className="flex flex-col justify-between w-full">
-              <ul className="grow overflow-auto py-4">
+          <div className={styles.body}>
+            <ul className={styles.list}>
                 {cart?.items?.map((item, i) => {
                   const product = item.product
                   const variant = item.variant
@@ -85,17 +87,20 @@ export function CartModal() {
                   if (isVariant) {
                     price = variant?.priceInUSD
 
-                    const imageVariant = product.gallery?.find((item) => {
-                      if (!item.variantOption) return false
+                    const imageVariant = product.gallery?.find((galleryItem: NonNullable<Product['gallery']>[number]) => {
+                      if (!galleryItem.variantOption) return false
                       const variantOptionID =
-                        typeof item.variantOption === 'object'
-                          ? item.variantOption.id
-                          : item.variantOption
+                        typeof galleryItem.variantOption === 'object'
+                          ? galleryItem.variantOption.id
+                          : galleryItem.variantOption
 
-                      const hasMatch = variant?.options?.some((option) => {
-                        if (typeof option === 'object') return option.id === variantOptionID
+                      const hasMatch = variant?.options?.some(
+                        (option: { id?: string | number } | string | number) => {
+                          if (typeof option === 'object' && option !== null)
+                            return option.id === variantOptionID
                         else return option === variantOptionID
-                      })
+                        },
+                      )
 
                       return hasMatch
                     })
@@ -106,20 +111,17 @@ export function CartModal() {
                   }
 
                   return (
-                    <li className="flex w-full flex-col" key={i}>
-                      <div className="relative flex w-full flex-row justify-between px-1 py-4">
-                        <div className="absolute z-40 -mt-2 ml-[55px]">
-                          <DeleteItemButton item={item} />
-                        </div>
+                    <li className={styles.item} key={i}>
+                      <div className={styles.row}>
                         <Link
-                          className="z-30 flex flex-row space-x-4"
+                          className={styles.itemLink}
                           href={`/products/${(item.product as Product)?.slug}`}
                         >
-                          <div className="relative h-16 w-16 cursor-pointer overflow-hidden rounded-md border border-neutral-300 bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800">
+                          <div className={styles.thumbWrap}>
                             {image?.url && (
                               <Image
                                 alt={image?.alt || product?.title || ''}
-                                className="h-full w-full object-cover"
+                                className={styles.thumb}
                                 height={94}
                                 src={image.url}
                                 width={94}
@@ -127,13 +129,14 @@ export function CartModal() {
                             )}
                           </div>
 
-                          <div className="flex flex-1 flex-col text-base">
-                            <span className="leading-tight">{product?.title}</span>
+                          <div className={styles.itemMeta}>
+                            <p className={styles.itemTitle}>{product?.title}</p>
                             {isVariant && variant ? (
-                              <p className="text-sm text-neutral-500 dark:text-neutral-400 capitalize">
+                              <p className={styles.variant}>
                                 {variant.options
-                                  ?.map((option) => {
-                                    if (typeof option === 'object') return option.label
+                                  ?.map((option: { label?: string } | string | number) => {
+                                    if (typeof option === 'object' && option !== null)
+                                      return option.label
                                     return null
                                   })
                                   .join(', ')}
@@ -141,46 +144,36 @@ export function CartModal() {
                             ) : null}
                           </div>
                         </Link>
-                        <div className="flex h-16 flex-col justify-between">
+                        <div className={styles.aside}>
                           {typeof price === 'number' && (
-                            <Price
-                              amount={price}
-                              className="flex justify-end space-y-2 text-right text-sm"
-                            />
+                            <Price amount={price} className={styles.price} />
                           )}
-                          <div className="ml-auto flex h-9 flex-row items-center rounded-lg border">
+                          <div className={styles.qtyControl}>
                             <EditItemQuantityButton item={item} type="minus" />
-                            <p className="w-6 text-center">
-                              <span className="w-full text-sm">{item.quantity}</span>
-                            </p>
+                            <span className={styles.qtyValue}>{item.quantity}</span>
                             <EditItemQuantityButton item={item} type="plus" />
                           </div>
+                          <DeleteItemButton item={item} />
                         </div>
                       </div>
                     </li>
                   )
                 })}
-              </ul>
+            </ul>
 
-              <div className="px-4">
-                <div className="py-4 text-sm text-neutral-500 dark:text-neutral-400">
-                  {typeof cart?.subtotal === 'number' && (
-                    <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 pt-1 dark:border-neutral-700">
-                      <p>Total</p>
-                      <Price
-                        amount={cart?.subtotal}
-                        className="text-right text-base text-black dark:text-white"
-                      />
-                    </div>
-                  )}
-
-                  <Button asChild>
-                    <Link className="w-full" href="/checkout">
-                      Proceed to Checkout
-                    </Link>
-                  </Button>
+            <div className={styles.footer}>
+              {typeof cart?.subtotal === 'number' && (
+                <div className={styles.totalRow}>
+                  <p>Total</p>
+                  <Price amount={cart?.subtotal} className={styles.totalValue} />
                 </div>
-              </div>
+              )}
+
+              <Button asChild>
+                <Link className={styles.checkoutLink} href="/checkout">
+                  Proceed to Checkout
+                </Link>
+              </Button>
             </div>
           </div>
         )}

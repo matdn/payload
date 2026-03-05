@@ -1,5 +1,3 @@
-import { CallToAction } from '@/blocks/CallToAction/config'
-import { Content } from '@/blocks/Content/config'
 import { MediaBlock } from '@/blocks/MediaBlock/config'
 import { slugField } from 'payload'
 import { generatePreviewPath } from '@/utilities/generatePreviewPath'
@@ -54,7 +52,7 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
     meta: true,
   },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, localized: true },
     {
       type: 'tabs',
       tabs: [
@@ -62,6 +60,7 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
           fields: [
             {
               name: 'description',
+              localized: true,
               type: 'richText',
               editor: lexicalEditor({
                 features: ({ rootFeatures }) => {
@@ -134,8 +133,9 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
 
             {
               name: 'layout',
+              localized: true,
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock],
+              blocks: [MediaBlock],
             },
           ],
           label: 'Content',

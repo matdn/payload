@@ -19,10 +19,12 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 interface Props {
+  categories: Array<{ id: string; title: string }>
+  locale: string
   menu: Header['navItems']
 }
 
-export function MobileMenu({ menu }: Props) {
+export function MobileMenu({ categories, locale, menu }: Props) {
   const { user } = useAuth()
 
   const pathname = usePathname()
@@ -59,11 +61,17 @@ export function MobileMenu({ menu }: Props) {
         </SheetHeader>
 
         <div className="py-4">
-          {menu?.length ? (
+          {menu?.length || categories?.length ? (
             <ul className="flex w-full flex-col">
               {menu.map((item) => (
                 <li className="py-2" key={item.id}>
                   <CMSLink {...item.link} appearance="link" />
+                </li>
+              ))}
+
+              {categories.map((category) => (
+                <li className="py-2" key={category.id}>
+                  <Link href={`/${locale}/shop?category=${category.id}`}>{category.title}</Link>
                 </li>
               ))}
             </ul>

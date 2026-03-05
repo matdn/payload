@@ -1,0 +1,144 @@
+.wrapper {
+  background: var(--site-light);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.inner {
+  background: #ececec;
+  min-height: 78vh;
+  padding: 1.25rem;
+  max-width: 100%;
+}
+
+.topRow {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.brand {
+  color: var(--site-black);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.nav {
+  align-items: center;
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  color: var(--site-black);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.heroGrid {
+  align-items: center;
+  column-gap: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) minmax(0, 480px);
+  margin-top: 4rem;
+  min-height: 56vh;
+  max-width: 100%;
+}
+
+.leftImageWrap {
+  align-self: end;
+}
+
+.rightImageWrap {
+  align-self: center;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
+  img{
+    width: 100%;
+    height: auto;
+  }
+}
+
+.leftImageWrap,
+.rightImageWrap,
+.titleWrap {
+  min-width: 0;
+}
+
+.titleWrap {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.title {
+  color: var(--site-black);
+  font-size: clamp(1.1rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  mix-blend-mode: difference;
+  color: white;
+}
+
+.footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+}
+
+.footerText {
+  color: var(--site-black);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .heroGrid {
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+  }
+
+  .leftImageWrap,
+  .rightImageWrap {
+    align-self: stretch;
+    max-width: 100%;
+  }
+
+  .titleWrap {
+    justify-content: flex-start;
+  }
+
+  .nav {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}

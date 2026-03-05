@@ -2,13 +2,17 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import clsx from 'clsx'
 import React, { Suspense } from 'react'
+import { getRequestLocale } from '@/utilities/getRequestLocale'
 
 import { Item } from './Item'
 
 async function List() {
+  const locale = await getRequestLocale()
   const payload = await getPayload({ config: configPromise })
   const categoriesData = await payload.find({
     collection: 'categories',
+    fallbackLocale: 'fr',
+    locale,
     sort: 'title',
     select: {
       title: true,
@@ -18,7 +22,7 @@ async function List() {
 
   const categories = categoriesData.docs?.map((category) => {
     return {
-      href: `/shop/${category.slug}`,
+      href: `/${locale}/shop/${category.slug}`,
       title: category.title,
     }
   })
@@ -27,7 +31,7 @@ async function List() {
     <React.Fragment>
       <nav>
         <ul className="flex gap-3">
-          <Item title="All" href="/shop" />
+          <Item title="All" href={`/${locale}/shop`} />
           <Suspense fallback={null}>
             {categories.map((category) => {
               return <Item {...category} key={category.href} />

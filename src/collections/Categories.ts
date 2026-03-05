@@ -18,6 +18,7 @@ export const Categories: CollectionConfig = {
   fields: [
     {
       name: 'title',
+      localized: true,
       type: 'text',
       required: true,
     },

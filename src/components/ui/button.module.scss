@@ -1,0 +1,161 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  outline: none;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.root:hover {
+  cursor: pointer;
+}
+
+.root:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.root:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, hsl(var(--ring)) 50%, transparent);
+}
+
+.root[aria-invalid='true'] {
+  border-color: hsl(var(--destructive));
+  box-shadow: 0 0 0 3px color-mix(in srgb, hsl(var(--destructive)) 20%, transparent);
+}
+
+.root svg {
+  pointer-events: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.variantDefault {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.variantDefault:hover {
+  background: color-mix(in srgb, hsl(var(--primary)) 90%, black);
+}
+
+.variantDestructive {
+  background: hsl(var(--destructive));
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.variantDestructive:hover {
+  background: color-mix(in srgb, hsl(var(--destructive)) 90%, black);
+}
+
+.variantOutline {
+  background: hsl(var(--card));
+  border-color: hsl(var(--input));
+  color: hsl(var(--foreground));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.variantOutline:hover {
+  background: hsl(var(--accent));
+}
+
+.variantSecondary {
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.variantSecondary:hover {
+  background: color-mix(in srgb, hsl(var(--secondary)) 80%, black);
+}
+
+.variantGhost {
+  background: transparent;
+  border: 0;
+  color: color-mix(in srgb, hsl(var(--primary)) 50%, transparent);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.variantGhost:hover,
+.variantGhost.active {
+  color: hsl(var(--primary));
+}
+
+.variantLink {
+  background: transparent;
+  border: 0;
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 0;
+}
+
+.variantLink:hover {
+  text-decoration-thickness: 2px;
+}
+
+.variantNav {
+  background: transparent;
+  border: 0;
+  color: color-mix(in srgb, hsl(var(--primary)) 50%, transparent);
+  padding: 0 0 1.5rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+
+.variantNav:hover,
+.variantNav.active {
+  color: hsl(var(--primary));
+}
+
+.variantClear {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.sizeClear {
+  padding: 0;
+  min-height: 0;
+}
+
+.sizeDefault {
+  min-height: 2.25rem;
+  padding: 0.5rem 1rem;
+}
+
+.sizeSm {
+  min-height: 2rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.375rem;
+  gap: 0.35rem;
+}
+
+.sizeLg {
+  min-height: 2.5rem;
+  padding: 0.6rem 1.5rem;
+}
+
+.sizeIcon {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}

@@ -3,7 +3,7 @@ import React, { useCallback, useMemo } from 'react'
 
 import { Category } from '@/payload-types'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
-import clsx from 'clsx'
+import styles from './Categories.client.module.scss'
 
 type Props = {
   category: Category
@@ -35,9 +35,8 @@ export const CategoryItem: React.FC<Props> = ({ category }) => {
   return (
     <button
       onClick={() => setQuery()}
-      className={clsx('hover:cursor-pointer', {
-        ' underline': isActive,
-      })}
+      className={`${styles.button} ${isActive ? styles.active : ''}`}
+      type="button"
     >
       {category.title}
     </button>

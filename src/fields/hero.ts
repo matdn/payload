@@ -16,30 +16,28 @@ export const hero: Field = {
     {
       name: 'type',
       type: 'select',
-      defaultValue: 'lowImpact',
+      defaultValue: 'videoHero',
       label: 'Type',
       options: [
         {
           label: 'None',
           value: 'none',
         },
+        
         {
-          label: 'High Impact',
-          value: 'highImpact',
+          label: 'Video Hero',
+          value: 'videoHero',
         },
         {
-          label: 'Medium Impact',
-          value: 'mediumImpact',
-        },
-        {
-          label: 'Low Impact',
-          value: 'lowImpact',
+          label: 'Split Images Hero',
+          value: 'splitImagesHero',
         },
       ],
       required: true,
     },
     {
       name: 'richText',
+      localized: true,
       type: 'richText',
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {
@@ -62,9 +60,29 @@ export const hero: Field = {
       name: 'media',
       type: 'upload',
       admin: {
-        condition: (_, { type } = {}) => ['highImpact', 'mediumImpact'].includes(type),
+        condition: (_, { type } = {}) =>
+          ['videoHero', 'splitImagesHero'].includes(type),
       },
       relationTo: 'media',
+      required: true,
+    },
+    {
+      name: 'mediaSecondary',
+      type: 'upload',
+      admin: {
+        condition: (_, { type } = {}) => type === 'splitImagesHero',
+      },
+      label: 'Second image',
+      relationTo: 'media',
+      required: true,
+    },
+    {
+      name: 'title',
+      localized: true,
+      type: 'text',
+      admin: {
+        condition: (_, { type } = {}) => type === 'splitImagesHero',
+      },
       required: true,
     },
   ],

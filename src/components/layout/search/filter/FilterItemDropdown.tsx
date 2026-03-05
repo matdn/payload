@@ -7,8 +7,15 @@ import React, { useEffect, useRef, useState } from 'react'
 import type { ListItem } from '.'
 
 import { FilterItem } from './FilterItem'
+import styles from './FilterItemDropdown.module.scss'
 
-export function FilterItemDropdown({ list }: { list: ListItem[] }) {
+export function FilterItemDropdown({
+  label,
+  list,
+}: {
+  label?: string
+  list: ListItem[]
+}) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [active, setActive] = useState('')
@@ -38,19 +45,19 @@ export function FilterItemDropdown({ list }: { list: ListItem[] }) {
   }, [pathname, list, searchParams])
 
   return (
-    <div className="relative" ref={ref}>
+    <div className={styles.root} ref={ref}>
       <div
-        className="flex w-full items-center justify-between rounded border border-black/30 px-4 py-2 text-sm dark:border-white/30"
+        className={styles.trigger}
         onClick={() => {
           setOpenSelect(!openSelect)
         }}
       >
-        <div>{active}</div>
-        <ChevronDownIcon className="h-4" />
+        <div className={styles.label}>{active || label || 'Filter'}</div>
+        <ChevronDownIcon className={`${styles.chevron} ${openSelect ? styles.isOpen : ''}`} />
       </div>
       {openSelect && (
         <div
-          className="absolute z-40 w-full rounded-b-md bg-white p-4 shadow-md dark:bg-black"
+          className={styles.panel}
           onClick={() => {
             setOpenSelect(false)
           }}

@@ -6,7 +6,7 @@ import { Media } from '@/components/Media'
 import { GridTileImage } from '@/components/Grid/tile'
 import { useSearchParams } from 'next/navigation'
 import React, { useEffect } from 'react'
-
+import style from './gallery.module.scss'
 import { Carousel, CarouselApi, CarouselContent, CarouselItem } from '@/components/ui/carousel'
 import { DefaultDocumentIDType } from 'payload'
 
@@ -49,11 +49,11 @@ export const Gallery: React.FC<Props> = ({ gallery }) => {
 
   return (
     <div>
-      <div className="relative w-full overflow-hidden mb-8">
+      <div>
         <Media
           resource={gallery[current].image}
-          className="w-full"
-          imgClassName="w-full rounded-lg"
+          className={style.Pdp__media}
+          
         />
       </div>
 
